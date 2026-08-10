@@ -1,4 +1,13 @@
-/vendor/
+config/local.php
+.env
+.env.*
+uploads/*
+!uploads/.gitkeep
+vendor/
+composer.phar
+.DS_Store
+*.pdf
+*.sql.backup/vendor/
 /uploads/*
 !/uploads/.gitkeep
 /config/local.php
