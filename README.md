@@ -1,42 +1,69 @@
 # StudyMate AI
 
-StudyMate AI is a PHP 8.2/MariaDB study workspace for turning course PDFs
-into searchable text, Gemini summaries, flashcards, quizzes, and progress.
-The current interface is the connected friend-provided design; the old demo
-pages are not part of the working navigation.
+StudyMate AI is a PHP and MariaDB study workspace for turning course PDFs
+into searchable text, Gemini summaries, flashcards, quizzes, and progress
+tracking. It was developed as a CSE311 database course project.
 
-## Included
+## Main Features
 
-- Account registration, login, logout, and session revalidation
-- Student-owned course CRUD (create, edit, delete)
-- Student-owned PDF upload, processing, and document deletion
-- Quiz and flashcard deletion with ownership checks
-- Server-side sorting for courses, documents, quizzes, and flashcards
-- Gemini summaries, flashcards, quizzes, and document-aware Study Buddy chat
+- User registration, login, logout, and profile management
+- Course CRUD with sorting and ownership checks
+- PDF upload, text extraction, search, and document deletion
+- Gemini-generated summaries, flashcards, quizzes, and Study Buddy chat
 - Quiz attempts with server-side scoring
-- Profile and password updates
-- Administrator login, audit logging, user activate/block controls, and protected user deletion
-- CSRF protection, prepared SQL statements, ownership checks, upload checks,
-  safe Markdown rendering, and production-friendly error handling
+- Flashcard review, sorting, and deletion
+- Administrator dashboard with audit logs and user controls
+- CSRF protection, prepared SQL statements, and upload validation
+
+## Technologies
+
+- PHP 8.2+
+- MariaDB through XAMPP's MySQL service
+- HTML, CSS, and JavaScript
+- Gemini API
+- `smalot/pdfparser`
 
 ## Setup in XAMPP
 
-1. Copy this `StudyMateAI` folder into `/Applications/XAMPP/xamppfiles/htdocs/`.
+1. Copy the `StudyMateAI` folder into:
+
+   ```text
+   /Applications/XAMPP/xamppfiles/htdocs/
+   ```
+
 2. Start Apache and MySQL in XAMPP.
-3. Create/select the `studymate_db` database in phpMyAdmin.
-4. For a new database, import `database/schema.sql`.
-5. For your existing database, import `database/migration_saas_hardening_mariadb104.sql` if XAMPP shows the `#1558 mysql.proc` error. Otherwise, `database/migration_saas_hardening.sql` is also supported.
-6. Copy `config/local.php.example` to `config/local.php`.
-7. Put your local database password and Gemini key in `config/local.php`.
-8. Open `http://localhost/StudyMateAI/`.
+3. Open `http://localhost/phpmyadmin`.
+4. Create or select a database named `studymate_db`.
+5. For a new database, import `database/schema.sql`.
+6. For an existing database, import:
 
-The package includes the PDF parser under `vendor/`. If you need to rebuild
-dependencies, run `composer install` from the project folder.
+   ```text
+   database/migration_saas_hardening_mariadb104.sql
+   ```
 
-## Local configuration
+   This migration is recommended if phpMyAdmin shows the `#1558 mysql.proc`
+   error.
 
-Keep `config/local.php` private. Never commit it or place the Gemini key in
-HTML or JavaScript.
+7. Create the local configuration:
+
+   ```bash
+   cp config/local.php.example config/local.php
+   ```
+
+8. Add your database password and Gemini API key to `config/local.php`.
+9. Open the application:
+
+   ```text
+   http://localhost/StudyMateAI/
+   ```
+
+If the `vendor/` directory is missing, run `composer install` in the project
+folder.
+
+## Local Configuration
+
+Keep `config/local.php` private. Never upload it, your API key, database
+password, uploaded PDFs, or database backups to GitHub.
 
 ```php
 <?php
@@ -52,16 +79,22 @@ return [
 ];
 ```
 
-## First test
+## First Test
 
-1. Register a test account and verify it appears in `users`.
-2. Create a course, edit it, and upload a text-based PDF.
-3. Open the document and generate a summary, flashcards, and quiz.
-4. Submit the quiz and confirm the score is saved in `quiz_attempts`.
-5. Open Profile and test a profile update.
-6. Promote one account with `UPDATE users SET role = 'admin' WHERE email = '...';`
-   and test the administrator dashboard.
+1. Register a test account.
+2. Create and edit a course.
+3. Upload a text-based PDF.
+4. Generate a summary, flashcards, and quiz.
+5. Submit the quiz and check the saved score.
+6. Test deletion, sorting, profile update, and Study Buddy chat.
 
-Uploaded PDFs are stored in the project `uploads/` directory and are blocked
-from direct PHP execution. Scanned image PDFs require OCR and are rejected if
-no readable text can be extracted.
+To create an administrator for testing, run this in phpMyAdmin:
+
+```sql
+UPDATE users
+SET role = 'admin'
+WHERE email = 'your-test-email@example.com';
+```
+
+Uploaded PDFs are stored in `uploads/`. The default upload limit is 10 MB.
+Scanned image PDFs may require OCR and may not produce readable text.

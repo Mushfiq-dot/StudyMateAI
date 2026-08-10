@@ -36,6 +36,13 @@ if ($attemptId) {
     $resultStmt = $pdo->prepare('SELECT score_points, maximum_points, submitted_at FROM quiz_attempts WHERE attempt_id = ? AND quiz_id = ? AND user_id = ? LIMIT 1');
     $resultStmt->execute([$attemptId, $quizId, current_user_id()]);
     $result = $resultStmt->fetch();
+
+    if ($result) {
+        $maximumPoints = (float) $result['maximum_points'];
+        $result['percentage'] = $maximumPoints > 0
+            ? round(((float) $result['score_points'] / $maximumPoints) * 100)
+            : 0;
+    }
 }
 
 friend_start($quiz['title'], 'quizzes', ['take-quiz.css']);
@@ -46,7 +53,7 @@ friend_start($quiz['title'], 'quizzes', ['take-quiz.css']);
     <div class="button-row"><span class="status status-<?= e($quiz['difficulty'] ?: 'pending') ?>"><?= e($quiz['difficulty'] ?: 'mixed') ?></span><form method="post" action="<?= e(app_url('quiz/delete.php')) ?>" onsubmit="return confirm('Delete this quiz and all its attempts?');"><?= csrf_field() ?><input type="hidden" name="quiz_id" value="<?= e($quizId) ?>"><button class="button quiet danger" type="submit">Delete quiz</button></form></div>
 </section>
 
-<?php if ($result): ?><section class="result-card card"><span class="eyebrow">Your result</span><h2><?= e($result['score_points']) ?> / <?= e($result['maximum_points']) ?> points</h2><p class="muted">Submitted <?= e($result['submitted_at']) ?>.</p><a class="button dark" href="<?= e(app_url('public/quiz.php?quiz_id=' . $quizId)) ?>">Try again</a></section><?php endif; ?>
+<?php if ($result): ?><section class="result-card card"><span class="eyebrow">Your result</span><h2><?= e($result['percentage']) ?>% · <?= e(number_format((float) $result['score_points'], 2)) ?> / <?= e(number_format((float) $result['maximum_points'], 2)) ?> points</h2><p class="muted">Your marks have been saved. Submitted <?= e($result['submitted_at']) ?>.</p><a class="button dark" href="<?= e(app_url('public/quiz.php?quiz_id=' . $quizId)) ?>">Try again</a></section><?php endif; ?>
 
 <?php if (!$questions): ?>
     <div class="empty-state card"><h3>This quiz has no questions.</h3></div>
