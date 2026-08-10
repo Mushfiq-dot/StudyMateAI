@@ -1,0 +1,535 @@
+/* ==========================================
+   ADMIN SETTINGS PAGE
+========================================== */
+
+.admin-settings-form {
+    margin-top: 28px;
+}
+
+.admin-settings-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(320px, 0.75fr);
+
+    gap: 20px;
+    align-items: start;
+}
+
+.admin-settings-main,
+.admin-settings-side {
+    display: grid;
+    gap: 20px;
+}
+
+.admin-settings-section {
+    min-width: 0;
+}
+
+.admin-settings-icon {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: #0f6f64;
+    background: rgba(15, 111, 100, 0.1);
+
+    border-radius: 13px;
+}
+
+.admin-settings-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ==========================================
+   ADMIN PROFILE
+========================================== */
+
+.admin-settings-profile {
+    margin-top: 22px;
+    padding: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    background: #f8fafc;
+    border: 1px solid #eef1f4;
+    border-radius: 15px;
+}
+
+.admin-settings-avatar {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: #ffffff;
+    background: #0f6f64;
+
+    border-radius: 15px;
+
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.admin-settings-profile-copy {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-settings-profile-copy strong {
+    color: #111827;
+    font-size: 13px;
+}
+
+.admin-settings-profile-copy span {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.admin-settings-form-grid {
+    margin-top: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-settings-field {
+    min-width: 0;
+    margin-top: 20px;
+}
+
+.admin-settings-form-grid .admin-settings-field {
+    margin-top: 0;
+}
+
+.admin-settings-field label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #334155;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.admin-settings-field input,
+.admin-settings-field select,
+.admin-settings-field textarea {
+    width: 100%;
+    padding: 0 14px;
+
+    color: #111827;
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    outline: none;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-settings-field input,
+.admin-settings-field select {
+    min-height: 50px;
+}
+
+.admin-settings-field textarea {
+    min-height: 120px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.admin-settings-field input:focus,
+.admin-settings-field select:focus,
+.admin-settings-field textarea:focus {
+    border-color: #0f6f64;
+    box-shadow: 0 0 0 4px rgba(15, 111, 100, 0.08);
+}
+
+.admin-settings-field input::placeholder,
+.admin-settings-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* ==========================================
+   INPUT SUFFIX
+========================================== */
+
+.admin-input-suffix {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    overflow: hidden;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-input-suffix:focus-within {
+    border-color: #0f6f64;
+    box-shadow: 0 0 0 4px rgba(15, 111, 100, 0.08);
+}
+
+.admin-input-suffix input {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.admin-input-suffix input:focus {
+    box-shadow: none;
+}
+
+.admin-input-suffix span {
+    min-width: 76px;
+    padding: 0 13px;
+
+    display: grid;
+    place-items: center;
+
+    color: #64748b;
+    background: #f8fafc;
+
+    border-left: 1px solid #e5e7eb;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ==========================================
+   ALLOWED FILE TYPES
+========================================== */
+
+.admin-settings-options {
+    margin: 22px 0 0;
+    padding: 0;
+
+    display: grid;
+    gap: 10px;
+
+    border: none;
+}
+
+.admin-settings-options legend {
+    margin-bottom: 10px;
+
+    color: #334155;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.admin-check-option {
+    padding: 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #f8fafc;
+    border: 1px solid #eef1f4;
+    border-radius: 13px;
+
+    cursor: pointer;
+}
+
+.admin-check-option:hover {
+    border-color: #b7d8d3;
+}
+
+.admin-check-option input {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    accent-color: #0f6f64;
+}
+
+.admin-check-option > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-check-option strong {
+    color: #111827;
+    font-size: 11px;
+}
+
+.admin-check-option small {
+    color: #64748b;
+    font-size: 9px;
+}
+
+/* ==========================================
+   TOGGLE LIST
+========================================== */
+
+.admin-toggle-list {
+    margin-top: 20px;
+
+    display: grid;
+    gap: 12px;
+}
+
+.admin-toggle-item {
+    padding: 14px;
+
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+
+    background: #f8fafc;
+    border: 1px solid #eef1f4;
+    border-radius: 14px;
+
+    cursor: pointer;
+}
+
+.admin-toggle-item:hover {
+    border-color: #d5dde6;
+}
+
+.admin-toggle-item > span:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-toggle-item strong {
+    color: #111827;
+    font-size: 11px;
+}
+
+.admin-toggle-item small {
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+.admin-toggle-item input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.admin-toggle-control {
+    width: 46px;
+    height: 26px;
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    background: #cbd5e1;
+    border-radius: 999px;
+
+    transition: background 0.2s ease;
+}
+
+.admin-toggle-control::after {
+    content: "";
+
+    width: 20px;
+    height: 20px;
+
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+
+    transition: transform 0.2s ease;
+}
+
+.admin-toggle-item input:checked + .admin-toggle-control {
+    background: #0f6f64;
+}
+
+.admin-toggle-item input:checked + .admin-toggle-control::after {
+    transform: translateX(20px);
+}
+
+.admin-toggle-item.danger-toggle input:checked + .admin-toggle-control {
+    background: #dc2626;
+}
+
+.admin-toggle-item.compact {
+    margin-top: 18px;
+}
+
+/* ==========================================
+   DANGER ZONE
+========================================== */
+
+.admin-danger-zone {
+    border-color: rgba(220, 38, 38, 0.18);
+}
+
+.admin-danger-zone .admin-label {
+    color: #b42318;
+}
+
+.admin-danger-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-align: left;
+
+    color: #b42318;
+    background: rgba(239, 68, 68, 0.06);
+
+    border: 1px solid rgba(239, 68, 68, 0.18);
+    border-radius: 14px;
+
+    cursor: pointer;
+}
+
+.admin-danger-button:hover {
+    color: #ffffff;
+    background: #b42318;
+    border-color: #b42318;
+}
+
+.admin-danger-button svg {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+}
+
+.admin-danger-button > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-danger-button strong {
+    font-size: 11px;
+}
+
+.admin-danger-button small {
+    color: inherit;
+    opacity: 0.78;
+    font-size: 9px;
+}
+
+/* ==========================================
+   UNSAVED STATE
+========================================== */
+
+.admin-settings-form.is-dirty .admin-primary-button {
+    background: #0f6f64;
+}
+
+.admin-settings-save-note {
+    margin-top: 12px;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .admin-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-settings-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-settings-side .admin-danger-zone {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    .admin-settings-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-settings-side {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-settings-side .admin-danger-zone {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 620px) {
+    .admin-settings-profile {
+        align-items: flex-start;
+    }
+
+    .admin-toggle-item {
+        padding: 13px;
+    }
+
+    .admin-input-suffix {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-input-suffix span {
+        min-height: 38px;
+
+        border-top: 1px solid #e5e7eb;
+        border-left: none;
+    }
+}
