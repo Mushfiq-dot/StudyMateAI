@@ -81,7 +81,7 @@ friend_start($document['title'], 'documents', ['documents.css', 'markdown.css'])
         <div class="section-header"><div><span class="eyebrow">Latest output</span><h2>Summary</h2></div><?php if ($summary): ?><small class="muted"><?= e($summary['model_name'] ?: 'Gemini') ?></small><?php endif; ?></div>
         <?php if ($summary): ?><div class="summary-text summary-markdown">
             <?= render_markdown($summary['summary_text']) ?>
-        </div><?php else: ?><p class="friend-note">No summary yet. Add your Gemini API key, then generate one.</p><?php endif; ?>
+        </div><?php else: ?><p class="friend-note">No summary yet.</p><?php endif; ?>
     </section>
 </div>
 

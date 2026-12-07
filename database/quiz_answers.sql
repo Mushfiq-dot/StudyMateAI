@@ -1,7 +1,3 @@
--- StudyMate AI quiz answer migration
--- Select the target database in phpMyAdmin before importing this file.
--- It intentionally has no database selector so it also works with hosted
--- databases whose names have a provider prefix.
 
 CREATE TABLE IF NOT EXISTS attempt_answers (
     attempt_answer_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

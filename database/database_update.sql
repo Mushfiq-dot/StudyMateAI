@@ -1,52 +1,65 @@
--- StudyMate AI SaaS hardening migration for XAMPP MariaDB 10.4.
---
--- Use this file when the regular migration reports:
---   #1558 Column count of mysql.proc is wrong
---
--- This version deliberately does not create or drop stored procedures, so it
--- does not read the outdated mysql.proc table. Run it against studymate_db.
 
 USE studymate_db;
 
--- Add the SaaS columns only when they are missing.
-ALTER TABLE users
-    ADD COLUMN IF NOT EXISTS profile_image VARCHAR(255) NULL AFTER password_hash;
 
-ALTER TABLE users
-    ADD COLUMN IF NOT EXISTS account_status ENUM('active', 'blocked') NOT NULL DEFAULT 'active';
 
-ALTER TABLE users
-    ADD COLUMN IF NOT EXISTS role ENUM('student', 'moderator', 'admin') NOT NULL DEFAULT 'student' AFTER account_status;
+DROP PROCEDURE IF EXISTS sm_add_column//
+CREATE PROCEDURE sm_add_column(
+    IN p_table VARCHAR(64),
+    IN p_column VARCHAR(64),
+    IN p_definition TEXT
+)
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = DATABASE() AND table_name = p_table AND column_name = p_column
+    ) THEN
+        SET @sm_sql = CONCAT(
+            'ALTER TABLE `', p_table, '` ADD COLUMN `', p_column, '` ', p_definition
+        );
+        PREPARE sm_stmt FROM @sm_sql;
+        EXECUTE sm_stmt;
+        DEALLOCATE PREPARE sm_stmt;
+    END IF;
+END//
 
-ALTER TABLE courses
-    ADD COLUMN IF NOT EXISTS course_status ENUM('draft', 'active', 'archived') NOT NULL DEFAULT 'active' AFTER semester;
+DROP PROCEDURE IF EXISTS sm_add_index//
+CREATE PROCEDURE sm_add_index(
+    IN p_table VARCHAR(64),
+    IN p_index VARCHAR(64),
+    IN p_definition TEXT
+)
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.statistics
+        WHERE table_schema = DATABASE() AND table_name = p_table AND index_name = p_index
+    ) THEN
+        SET @sm_sql = CONCAT('ALTER TABLE `', p_table, '` ADD INDEX `', p_index, '` ', p_definition);
+        PREPARE sm_stmt FROM @sm_sql;
+        EXECUTE sm_stmt;
+        DEALLOCATE PREPARE sm_stmt;
+    END IF;
+END//
 
-ALTER TABLE documents
-    ADD COLUMN IF NOT EXISTS moderation_status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'approved' AFTER processing_status;
+DELIMITER ;
 
-ALTER TABLE documents
-    ADD COLUMN IF NOT EXISTS moderated_by INT UNSIGNED NULL AFTER moderation_status;
+CALL sm_add_column('users', 'profile_image', 'VARCHAR(255) NULL AFTER password_hash');
+CALL sm_add_column('users', 'role', 'ENUM(''student'',''moderator'',''admin'') NOT NULL DEFAULT ''student'' AFTER account_status');
+CALL sm_add_column('courses', 'course_status', 'ENUM(''draft'',''active'',''archived'') NOT NULL DEFAULT ''active'' AFTER semester');
+CALL sm_add_column('documents', 'moderation_status', 'ENUM(''pending'',''approved'',''rejected'') NOT NULL DEFAULT ''approved'' AFTER processing_status');
+CALL sm_add_column('documents', 'moderated_by', 'INT UNSIGNED NULL AFTER moderation_status');
+CALL sm_add_column('documents', 'moderated_at', 'DATETIME NULL AFTER moderated_by');
+CALL sm_add_column('study_sessions', 'duration_minutes', 'INT UNSIGNED NULL AFTER ended_at');
+CALL sm_add_column('study_sessions', 'session_notes', 'TEXT NULL AFTER duration_minutes');
 
-ALTER TABLE documents
-    ADD COLUMN IF NOT EXISTS moderated_at DATETIME NULL AFTER moderated_by;
+DROP PROCEDURE sm_add_column;
 
-ALTER TABLE study_sessions
-    ADD COLUMN IF NOT EXISTS duration_minutes INT UNSIGNED NULL AFTER ended_at;
 
-ALTER TABLE study_sessions
-    ADD COLUMN IF NOT EXISTS session_notes TEXT NULL AFTER duration_minutes;
-
--- Convert the older "suspended" value into the current blocked state.
 ALTER TABLE users
     MODIFY account_status ENUM('active', 'suspended', 'blocked') NOT NULL DEFAULT 'active';
-
-UPDATE users
-SET account_status = 'blocked'
-WHERE account_status = 'suspended';
-
+UPDATE users SET account_status = 'blocked' WHERE account_status = 'suspended';
 ALTER TABLE users
     MODIFY account_status ENUM('active', 'blocked') NOT NULL DEFAULT 'active';
-
 ALTER TABLE users
     MODIFY email VARCHAR(190) NOT NULL;
 
@@ -108,22 +121,13 @@ VALUES
     ('require_content_approval', '0')
 ON DUPLICATE KEY UPDATE setting_key = VALUES(setting_key);
 
--- MariaDB supports IF NOT EXISTS for index creation. These are safe to run
--- repeatedly after the migration has already been applied.
-ALTER TABLE users
-    ADD INDEX IF NOT EXISTS idx_users_role (role);
+CALL sm_add_index('users', 'idx_users_role', '(role)');
+CALL sm_add_index('courses', 'idx_courses_user_status', '(user_id, course_status)');
+CALL sm_add_index('documents', 'idx_documents_moderation_status', '(moderation_status)');
+CALL sm_add_index('study_sessions', 'idx_sessions_user_started', '(user_id, started_at)');
+CALL sm_add_index('quiz_attempts', 'idx_attempts_user_status', '(user_id, attempt_status)');
+CALL sm_add_index('flashcards', 'idx_flashcards_document_active', '(document_id, is_active)');
 
-ALTER TABLE courses
-    ADD INDEX IF NOT EXISTS idx_courses_user_status (user_id, course_status);
+DROP PROCEDURE sm_add_index;
 
-ALTER TABLE documents
-    ADD INDEX IF NOT EXISTS idx_documents_moderation_status (moderation_status);
 
-ALTER TABLE study_sessions
-    ADD INDEX IF NOT EXISTS idx_sessions_user_started (user_id, started_at);
-
-ALTER TABLE quiz_attempts
-    ADD INDEX IF NOT EXISTS idx_attempts_user_status (user_id, attempt_status);
-
-ALTER TABLE flashcards
-    ADD INDEX IF NOT EXISTS idx_flashcards_document_active (document_id, is_active);

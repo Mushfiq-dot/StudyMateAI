@@ -1,5 +1,3 @@
--- Run this against an existing studymate_db when chat_messages is missing.
--- Safe to re-run because it uses IF NOT EXISTS.
 
 USE studymate_db;
 

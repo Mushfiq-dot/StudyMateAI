@@ -1,6 +1,4 @@
--- StudyMate AI admin migration
--- Run this once after importing studymate_db.sql.
--- It preserves existing users, courses, and documents.
+
 
 USE studymate_db;
 
@@ -84,5 +82,4 @@ VALUES
     ('require_content_approval', '0')
 ON DUPLICATE KEY UPDATE setting_key = VALUES(setting_key);
 
--- After you register your own account normally, promote it with:
--- UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
+

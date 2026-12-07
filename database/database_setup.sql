@@ -268,7 +268,7 @@ VALUES
     ('require_content_approval', '0')
 ON DUPLICATE KEY UPDATE setting_key = VALUES(setting_key);
 
--- Floating chatbot conversation log (Gemini-powered "Study Buddy")
+
 CREATE TABLE IF NOT EXISTS chat_messages (
     chat_message_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,

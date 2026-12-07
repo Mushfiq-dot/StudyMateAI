@@ -70,8 +70,7 @@ function require_login(): void
         redirect('public/login.php');
     }
 
-    // Re-check the account on every authenticated request so a suspended user
-    // cannot continue using an already-open browser session.
+    
     $stmt = $pdo->prepare('SELECT full_name, account_status, role FROM users WHERE user_id = ? LIMIT 1');
     $stmt->execute([$userId]);
     $user = $stmt->fetch();
@@ -168,10 +167,7 @@ function audit_log(string $action, string $entity, ?int $entityId = null, ?strin
     }
 }
 
-/**
- * Render the Markdown subset Gemini commonly returns as safe HTML.
- * The source is escaped before formatting tags are added.
- */
+
 function render_markdown(string $markdown): string
 {
     $inline = static function (string $text): string {
