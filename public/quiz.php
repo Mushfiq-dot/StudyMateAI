@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $quizId = filter_input(INPUT_GET, 'quiz_id', FILTER_VALIDATE_INT);
 $attemptId = filter_input(INPUT_GET, 'attempt_id', FILTER_VALIDATE_INT);
@@ -45,7 +45,7 @@ if ($attemptId) {
     }
 }
 
-friend_start($quiz['title'], 'quizzes', ['take-quiz.css']);
+app_layout_start($quiz['title'], 'quizzes', ['take-quiz.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -69,4 +69,4 @@ friend_start($quiz['title'], 'quizzes', ['take-quiz.css']);
     </form>
 <?php endif; ?>
 
-<?php friend_end(['take-quiz.js']); ?>
+<?php app_layout_end(['take-quiz.js']); ?>

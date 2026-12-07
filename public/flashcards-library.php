@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $cardLibrarySort = (string) ($_GET['sort'] ?? 'newest');
 $cardLibraryOrderBy = match ($cardLibrarySort) {
@@ -23,7 +23,7 @@ $stmt = $pdo->prepare(
 $stmt->execute([current_user_id()]);
 $documents = $stmt->fetchAll();
 
-friend_start('Flashcards', 'flashcards');
+app_layout_start('Flashcards', 'flashcards');
 ?>
 
 <section class="dashboard-hero"><div><span class="eyebrow">Revision workspace</span><h1>Flashcards</h1><p>Choose a document to review or generate flashcards.</p></div><form method="get" class="sort-form"><label for="flashcard-library-sort">Sort</label><select id="flashcard-library-sort" name="sort"><option value="newest" <?= $cardLibrarySort === 'newest' ? 'selected' : '' ?>>Newest</option><option value="oldest" <?= $cardLibrarySort === 'oldest' ? 'selected' : '' ?>>Oldest</option><option value="title" <?= $cardLibrarySort === 'title' ? 'selected' : '' ?>>Title</option><option value="cards" <?= $cardLibrarySort === 'cards' ? 'selected' : '' ?>>Most cards</option></select><button class="button quiet" type="submit">Apply</button></form></section>
@@ -34,4 +34,4 @@ friend_start('Flashcards', 'flashcards');
     </div>
 <?php endif; ?>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

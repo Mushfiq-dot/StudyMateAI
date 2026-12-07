@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $userId = current_user_id();
 
@@ -74,7 +74,7 @@ $recentStmt->execute([$userId]);
 $recentDocuments = $recentStmt->fetchAll();
 
 $pageTitle = 'Dashboard';
-friend_start($pageTitle, 'dashboard');
+app_layout_start($pageTitle, 'dashboard');
 ?>
 
 <section class="dashboard-hero" aria-labelledby="dashboard-title">
@@ -172,4 +172,4 @@ friend_start($pageTitle, 'dashboard');
     </section>
 </div>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

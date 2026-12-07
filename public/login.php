@@ -1,14 +1,14 @@
 <?php
 
 require_once __DIR__ . '/../includes/bootstrap.php';
-require_once __DIR__ . '/../includes/friend_layout.php';
-require_once __DIR__ . '/../includes/friend_auth.php';
+require_once __DIR__ . '/../includes/app_layout.php';
+require_once __DIR__ . '/../includes/auth_layout.php';
 
 if (!empty($_SESSION['user_id'])) {
     redirect('public/dashboard.php');
 }
 
-friend_auth_start('Sign in');
+auth_layout_start('Sign in');
 ?>
 
 <main class="login-layout">
@@ -32,4 +32,4 @@ friend_auth_start('Sign in');
     </section>
 </main>
 
-<?php friend_auth_end(); ?>
+<?php auth_layout_end(); ?>

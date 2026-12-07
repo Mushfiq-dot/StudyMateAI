@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $courseId = filter_input(INPUT_GET, 'course_id', FILTER_VALIDATE_INT);
 if (!$courseId) {
@@ -18,7 +18,7 @@ if (!$course) {
     exit('Course not found.');
 }
 
-friend_start('Upload document', 'documents', ['upload-document.css']);
+app_layout_start('Upload document', 'documents', ['upload-document.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -41,4 +41,4 @@ friend_start('Upload document', 'documents', ['upload-document.css']);
     </form>
 </section>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

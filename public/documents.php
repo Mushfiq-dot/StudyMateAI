@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $documentSort = (string) ($_GET['sort'] ?? 'newest');
 $documentOrderBy = match ($documentSort) {
@@ -28,7 +28,7 @@ $courseStmt = $pdo->prepare('SELECT course_id, course_code, course_name FROM cou
 $courseStmt->execute([current_user_id()]);
 $courses = $courseStmt->fetchAll();
 
-friend_start('Documents', 'documents', ['documents.css']);
+app_layout_start('Documents', 'documents', ['documents.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -70,4 +70,4 @@ friend_start('Documents', 'documents', ['documents.css']);
     </section>
 <?php endif; ?>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $courseId = filter_input(INPUT_GET, 'course_id', FILTER_VALIDATE_INT);
 $courseSort = (string) ($_GET['sort'] ?? 'name');
@@ -54,7 +54,7 @@ $coursesStmt = $pdo->prepare(
 $coursesStmt->execute([current_user_id()]);
 $courses = $coursesStmt->fetchAll();
 
-friend_start($course ? $course['course_name'] : 'Courses', $course ? 'courses' : 'courses', ['courses.css']);
+app_layout_start($course ? $course['course_name'] : 'Courses', $course ? 'courses' : 'courses', ['courses.css']);
 ?>
 
 <?php if ($course): ?>
@@ -157,4 +157,4 @@ friend_start($course ? $course['course_name'] : 'Courses', $course ? 'courses' :
     </div>
 <?php endif; ?>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

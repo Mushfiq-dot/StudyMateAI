@@ -1,11 +1,11 @@
 <?php
 
-function friend_asset_url(string $path): string
+function app_asset_url(string $path): string
 {
-    return app_url('public/assets/friend/' . ltrim($path, '/'));
+    return app_url('public/assets/app/' . ltrim($path, '/'));
 }
 
-function friend_start(string $pageTitle, string $activePage = 'dashboard', array $styles = []): void
+function app_layout_start(string $pageTitle, string $activePage = 'dashboard', array $styles = []): void
 {
     $name = trim((string) ($_SESSION['full_name'] ?? 'Student'));
     $initial = strtoupper(substr($name !== '' ? $name : 'S', 0, 1));
@@ -19,13 +19,14 @@ function friend_start(string $pageTitle, string $activePage = 'dashboard', array
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="<?= e(app_url('public/assets/favicon.svg')) ?>" type="image/svg+xml">
         <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
         <title><?= e($pageTitle) ?> · <?= e(APP_NAME) ?></title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <?php foreach ($styles as $style): ?>
-            <link rel="stylesheet" href="<?= e(friend_asset_url('css/' . $style)) ?>">
+            <link rel="stylesheet" href="<?= e(app_asset_url('css/' . $style)) ?>">
         <?php endforeach; ?>
     </head>
     <body data-app-url="<?= e(app_url('')) ?>">
@@ -44,22 +45,22 @@ function friend_start(string $pageTitle, string $activePage = 'dashboard', array
                 </div>
 
                 <nav class="sidebar-menu" aria-label="Dashboard navigation">
-                    <?php friend_nav_item('dashboard', 'Dashboard', 'layout-dashboard', 'public/dashboard.php', $activePage); ?>
-                    <?php friend_nav_item('courses', 'Courses', 'book-open', 'public/course.php', $activePage); ?>
-                    <?php friend_nav_item('documents', 'Documents', 'folder', 'public/documents.php', $activePage); ?>
-                    <?php friend_nav_item('ai', 'AI Workspace', 'message-square-text', 'public/ai-workspace.php', $activePage); ?>
-                    <?php friend_nav_item('flashcards', 'Flashcards', 'layers-3', 'public/flashcards-library.php', $activePage); ?>
-                    <?php friend_nav_item('quizzes', 'Quizzes', 'clipboard-list', 'public/quizzes.php', $activePage); ?>
-                    <?php friend_nav_item('progress', 'Progress', 'chart-column', 'public/progress.php', $activePage); ?>
-                    <?php friend_nav_item('profile', 'Profile', 'user', 'public/profile.php', $activePage); ?>
+                    <?php app_nav_item('dashboard', 'Dashboard', 'layout-dashboard', 'public/dashboard.php', $activePage); ?>
+                    <?php app_nav_item('courses', 'Courses', 'book-open', 'public/course.php', $activePage); ?>
+                    <?php app_nav_item('documents', 'Documents', 'folder', 'public/documents.php', $activePage); ?>
+                    <?php app_nav_item('ai', 'AI Workspace', 'message-square-text', 'public/ai-workspace.php', $activePage); ?>
+                    <?php app_nav_item('flashcards', 'Flashcards', 'layers-3', 'public/flashcards-library.php', $activePage); ?>
+                    <?php app_nav_item('quizzes', 'Quizzes', 'clipboard-list', 'public/quizzes.php', $activePage); ?>
+                    <?php app_nav_item('progress', 'Progress', 'chart-column', 'public/progress.php', $activePage); ?>
+                    <?php app_nav_item('profile', 'Profile', 'user', 'public/profile.php', $activePage); ?>
                     <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
-                        <?php friend_nav_item('admin', 'Admin Dashboard', 'shield-check', 'public/admin/dashboard.php', $activePage, 'admin-sidebar-link'); ?>
+                        <?php app_nav_item('admin', 'Admin Dashboard', 'shield-check', 'public/admin/dashboard.php', $activePage, 'admin-sidebar-link'); ?>
                     <?php endif; ?>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
-                <?php friend_nav_item('settings', 'Settings', 'settings', 'public/settings.php', $activePage); ?>
+                <?php app_nav_item('settings', 'Settings', 'settings', 'public/settings.php', $activePage); ?>
                 <div class="streak">
                     <i data-lucide="flame"></i>
                     <span><b>Study workspace</b><small>Keep learning today</small></span>
@@ -99,7 +100,7 @@ function friend_start(string $pageTitle, string $activePage = 'dashboard', array
     <?php
 }
 
-function friend_nav_item(string $key, string $label, string $icon, string $path, string $activePage, string $extraClass = ''): void
+function app_nav_item(string $key, string $label, string $icon, string $path, string $activePage, string $extraClass = ''): void
 {
     $classes = trim(($activePage === $key ? 'active ' : '') . $extraClass);
     ?>
@@ -110,7 +111,7 @@ function friend_nav_item(string $key, string $label, string $icon, string $path,
     <?php
 }
 
-function friend_end(array $scripts = []): void
+function app_layout_end(array $scripts = []): void
 {
     ?>
         </main>
@@ -118,9 +119,9 @@ function friend_end(array $scripts = []): void
     <div class="toast" role="status" aria-live="polite"></div>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="<?= e(app_url('public/assets/app.js')) ?>"></script>
-    <script src="<?= e(friend_asset_url('js/dashboard.js')) ?>"></script>
+    <script src="<?= e(app_asset_url('js/dashboard.js')) ?>"></script>
     <?php foreach ($scripts as $script): ?>
-        <script src="<?= e(friend_asset_url('js/' . $script)) ?>"></script>
+        <script src="<?= e(app_asset_url('js/' . $script)) ?>"></script>
     <?php endforeach; ?>
     </body>
     </html>

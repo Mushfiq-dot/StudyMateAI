@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $stmt = $pdo->prepare(
     "SELECT d.document_id, d.title, d.processing_status, c.course_code, c.course_name,
@@ -16,7 +16,7 @@ $stmt = $pdo->prepare(
 $stmt->execute([current_user_id()]);
 $documents = $stmt->fetchAll();
 
-friend_start('AI Workspace', 'ai', ['ai-tutor.css']);
+app_layout_start('AI Workspace', 'ai', ['ai-tutor.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -51,4 +51,4 @@ friend_start('AI Workspace', 'ai', ['ai-tutor.css']);
     </section>
 <?php endif; ?>
 
-<?php friend_end(['workspace-chat.js']); ?>
+<?php app_layout_end(['workspace-chat.js']); ?>

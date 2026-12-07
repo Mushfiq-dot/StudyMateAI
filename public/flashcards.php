@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $documentId = filter_input(INPUT_GET, 'document_id', FILTER_VALIDATE_INT);
 $cardSort = (string) ($_GET['sort'] ?? 'order');
@@ -32,7 +32,7 @@ $cardStmt = $pdo->prepare(
 $cardStmt->execute([$documentId]);
 $cards = $cardStmt->fetchAll();
 
-friend_start('Flashcards', 'flashcards');
+app_layout_start('Flashcards', 'flashcards');
 ?>
 
 <section class="dashboard-hero">
@@ -53,4 +53,4 @@ friend_start('Flashcards', 'flashcards');
     </div>
 <?php endif; ?>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

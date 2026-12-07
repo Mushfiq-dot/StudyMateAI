@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $courseId = filter_input(INPUT_GET, 'course_id', FILTER_VALIDATE_INT);
 $stmt = $pdo->prepare(
@@ -17,7 +17,7 @@ if (!$course) {
     exit('Course not found.');
 }
 
-friend_start('Edit course', 'courses', ['courses.css']);
+app_layout_start('Edit course', 'courses', ['courses.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -48,4 +48,4 @@ friend_start('Edit course', 'courses', ['courses.css']);
     </form>
 </section>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

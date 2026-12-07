@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $quizSort = (string) ($_GET['sort'] ?? 'newest');
 $quizOrderBy = match ($quizSort) {
@@ -26,7 +26,7 @@ $stmt = $pdo->prepare(
 $stmt->execute([current_user_id()]);
 $quizzes = $stmt->fetchAll();
 
-friend_start('Quizzes', 'quizzes', ['quizzes.css']);
+app_layout_start('Quizzes', 'quizzes', ['quizzes.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -68,4 +68,4 @@ friend_start('Quizzes', 'quizzes', ['quizzes.css']);
     </section>
 <?php endif; ?>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

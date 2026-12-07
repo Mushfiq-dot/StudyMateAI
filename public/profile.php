@@ -2,13 +2,13 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $stmt = $pdo->prepare('SELECT full_name, email, created_at FROM users WHERE user_id = ? LIMIT 1');
 $stmt->execute([current_user_id()]);
 $user = $stmt->fetch();
 
-friend_start('Profile', 'profile', ['profile.css']);
+app_layout_start('Profile', 'profile', ['profile.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -41,4 +41,4 @@ friend_start('Profile', 'profile', ['profile.css']);
     <a class="button quiet" style="margin-top:14px" href="<?= e(app_url('auth/logout.php')) ?>">Log out</a>
 </section>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>

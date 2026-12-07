@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_login();
-require_once __DIR__ . '/../includes/friend_layout.php';
+require_once __DIR__ . '/../includes/app_layout.php';
 
 $documentId = filter_input(INPUT_GET, 'document_id', FILTER_VALIDATE_INT);
 if (!$documentId) {
@@ -47,7 +47,7 @@ $quizStmt = $pdo->prepare(
 $quizStmt->execute([$documentId]);
 $quizzes = $quizStmt->fetchAll();
 
-friend_start($document['title'], 'documents', ['documents.css', 'markdown.css']);
+app_layout_start($document['title'], 'documents', ['documents.css', 'markdown.css']);
 ?>
 
 <section class="dashboard-hero">
@@ -99,4 +99,4 @@ friend_start($document['title'], 'documents', ['documents.css', 'markdown.css'])
     </div></section>
 <?php endif; ?>
 
-<?php friend_end(); ?>
+<?php app_layout_end(); ?>
